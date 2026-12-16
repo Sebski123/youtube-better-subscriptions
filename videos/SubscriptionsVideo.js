@@ -9,6 +9,13 @@ class SubscriptionVideo extends Video {
         if (!this.contentDiv) {
             this.contentDiv = this.containingDiv.querySelector("lockup-view-model, yt-lockup-view-model");
         }
+
+        // Since December 2026 a ytd-rich-item-renderer may have no #content (nor style-scope classes)
+        // and hold its lockup straight inside. A Short's lockup has no place for the button of its
+        // own: the card is its content, as #content was, so the button goes where it went before.
+        if (!this.contentDiv && this.containingDiv.matches("ytd-rich-item-renderer")) {
+            this.contentDiv = this.containingDiv;
+        }
     }
 
     hasButton() {

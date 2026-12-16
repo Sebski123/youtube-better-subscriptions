@@ -5,10 +5,17 @@ function vidQuery() {
         `ytd-rich-item-renderer.style-scope.ytd-rich-grid-row:not(.${HIDDEN_CLASS})`,
         `ytd-rich-item-renderer.style-scope.ytd-rich-shelf-renderer:not([is-post]):not(.${HIDDEN_CLASS})`,
         `ytd-item-section-renderer.style-scope.ytd-section-list-renderer:not(.${HIDDEN_CLASS})`,
-        // New January 2026 layout with lockupViewModel
-        `ytd-rich-item-renderer:has(lockup-view-model):not(.${HIDDEN_CLASS})`,
+        // Lockup cards whatever classes the card has: since December 2026 YouTube also renders
+        // ytd-rich-item-renderer without the Polymer style-scope classes and without #content (the
+        // lockup straight inside), in the feed grid and in its shelves alike. Posts have no lockup.
+        `ytd-rich-item-renderer:has(${lockupQuery()}):not(.${HIDDEN_CLASS})`,
         `${playlistVideoQuery()}:not(.${HIDDEN_CLASS})`
     ].join(',');
+}
+
+// The lockup inside a card: a video (yt-lockup-view-model, lockup-view-model before) or a Short
+function lockupQuery() {
+    return "yt-lockup-view-model, lockup-view-model, ytm-shorts-lockup-view-model-v2, ytm-shorts-lockup-view-model";
 }
 
 // Rows of a playlist page (/playlist?list=…, #209), hidden or not. Since November 2026 each row is a

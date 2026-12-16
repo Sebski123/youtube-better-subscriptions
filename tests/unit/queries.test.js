@@ -53,7 +53,37 @@ describe('queries.js', () => {
         test('includes new lockupViewModel layout selector', () => {
             const query = vidQuery();
 
-            expect(query).toContain('ytd-rich-item-renderer:has(lockup-view-model)');
+            expect(query).toContain('ytd-rich-item-renderer:has(yt-lockup-view-model, lockup-view-model, ');
+        });
+
+        // December 2026: ytd-rich-item-renderer without style-scope classes and without #content
+        describe('cards without style-scope classes (December 2026)', () => {
+            function card(inner) {
+                document.body.innerHTML = '<div id="contents"><ytd-rich-item-renderer class="ytdRichItemRendererHost">'
+                    + inner + '</ytd-rich-item-renderer></div>';
+                return document.querySelector('ytd-rich-item-renderer');
+            }
+
+            test('matches a video card', () => {
+                expect(card('<yt-lockup-view-model><a href="/watch?v=abc12345678"></a></yt-lockup-view-model>')
+                    .matches(vidQuery())).toBe(true);
+            });
+
+            test('matches a Short card', () => {
+                expect(card('<ytm-shorts-lockup-view-model-v2><ytm-shorts-lockup-view-model>'
+                    + '<a href="/shorts/abc12345678"></a></ytm-shorts-lockup-view-model></ytm-shorts-lockup-view-model-v2>')
+                    .matches(vidQuery())).toBe(true);
+            });
+
+            test('does not match a card without a lockup (a post)', () => {
+                expect(card('<ytd-post-renderer><a href="/post/x"></a></ytd-post-renderer>').matches(vidQuery())).toBe(false);
+            });
+
+            test('does not match a hidden card', () => {
+                const c = card('<yt-lockup-view-model><a href="/watch?v=abc12345678"></a></yt-lockup-view-model>');
+                c.classList.add(HIDDEN_CLASS);
+                expect(c.matches(vidQuery())).toBe(false);
+            });
         });
 
         test('excludes elements with HIDDEN_CLASS', () => {

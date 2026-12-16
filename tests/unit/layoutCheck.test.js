@@ -49,9 +49,17 @@ function buildFeed({ count = 12, hidden = false, shelves = '' } = {}) {
     return browse;
 }
 
-// A YouTube change the extension doesn't know: the cards lose the classes queries.js relies on
+// A YouTube change the extension doesn't know: the cards lose the classes queries.js relies on and
+// the lockup inside is renamed
 function breakLayout(root = document) {
-    root.querySelectorAll('ytd-rich-item-renderer').forEach(card => card.removeAttribute('class'));
+    root.querySelectorAll('ytd-rich-item-renderer').forEach(card => {
+        card.removeAttribute('class');
+        card.querySelectorAll('yt-lockup-view-model').forEach(lockup => {
+            const renamed = document.createElement('yt-unknown-view-model');
+            renamed.append(...lockup.childNodes);
+            lockup.replaceWith(renamed);
+        });
+    });
 }
 
 function shelf(cards, { shorts = false } = {}) {
@@ -118,7 +126,7 @@ describe('layout break warning (#307)', () => {
             buildFeed({ count: 12 });
             // YouTube puts the channel link first: getVideoId() reads the wrong link
             document.querySelectorAll('ytd-rich-item-renderer').forEach(card => {
-                card.insertAdjacentHTML('afterbegin', '<a href="/@someone">c</a>');
+                (card.querySelector('yt-lockup-view-model') || card).insertAdjacentHTML('afterbegin', '<a href="/@someone">c</a>');
             });
             const layout = measureFeedLayout();
             expect(layout.youtubeVideos).toBe(12);

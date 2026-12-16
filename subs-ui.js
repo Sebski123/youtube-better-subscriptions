@@ -1009,8 +1009,8 @@ function removeWatchedAndAddButton() {
     // hide "Most Relevant" shelf if setting enabled
     if (hideMostRelevant && gridElement) {
         [...gridElement.querySelectorAll(':scope > ytd-rich-section-renderer')].forEach(section => {
-            const richShelf = section.querySelector(':scope > #content > ytd-rich-shelf-renderer:not([is-shorts])');
-            if (richShelf) {
+            const richShelf = getSectionShelf(section);
+            if (richShelf && !isShortsShelf(richShelf)) {
                 section.style.display = 'none';
             }
         });
@@ -1026,6 +1026,33 @@ function removeWatchedAndAddButton() {
     }
 }
 
+// The Shorts shelf: marked is-shorts by the older renderer; the newer one may not mark it, so also a
+// shelf of Shorts with no regular video in it
+function isShortsShelf(shelf) {
+    return shelf.hasAttribute('is-shorts') || (
+        shelf.querySelector('ytm-shorts-lockup-view-model-v2, ytm-shorts-lockup-view-model') != null &&
+        shelf.querySelector('yt-lockup-view-model, lockup-view-model') == null);
+}
+
+// The shelf of a feed section, with or without the #content wrapper (dropped by YouTube's newer
+// renderers, see vidQuery()), or null when the section isn't a shelf
+function getSectionShelf(section) {
+    return section.querySelector(':scope > #content > ytd-rich-shelf-renderer, :scope > ytd-rich-shelf-renderer');
+}
+
+// The element whose children are the shelf's cards, or null
+function getShelfContents(shelf) {
+    if (!shelf) {
+        return null;
+    }
+    let contents = shelf.querySelector('#dismissible #contents');
+    if (contents) {
+        return contents;
+    }
+    let card = shelf.querySelector('ytd-rich-item-renderer');
+    return card ? card.parentElement : null;
+}
+
 // Hides shelves (e.g. Shorts, "Most relevant") all of whose videos are hidden
 function hideEmptyShelves() {
     const gridElement = document.querySelector('ytd-two-column-browse-results-renderer ytd-rich-grid-renderer #contents');
@@ -1033,7 +1060,7 @@ function hideEmptyShelves() {
         return;
     }
     [...gridElement.querySelectorAll(':scope > ytd-rich-section-renderer')].forEach(richSectionElement => {
-        const contents = richSectionElement.querySelector(':scope > #content > ytd-rich-shelf-renderer > #dismissible #contents');
+        const contents = getShelfContents(getSectionShelf(richSectionElement));
 
         // skip missing shelves and ones already hidden (e.g. "Most relevant" by its own setting)
         if (!contents || richSectionElement.style.display === 'none') {

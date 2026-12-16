@@ -50,6 +50,27 @@ describe('SubscriptionsVideo.js', () => {
             expect(video.getFadeTarget()).toBe(video.contentDiv);
         });
 
+        // December 2026: a Short card with no #content, the Shorts lockup straight inside
+        test('Short card without #content: the card is its content and gets a button', () => {
+            load();
+            document.body.innerHTML = `
+                <ytd-rich-item-renderer class="ytdRichItemRendererHost">
+                    <ytm-shorts-lockup-view-model-v2>
+                        <ytm-shorts-lockup-view-model><a href="/shorts/abc12345678">Short</a></ytm-shorts-lockup-view-model>
+                    </ytm-shorts-lockup-view-model-v2>
+                </ytd-rich-item-renderer>
+            `;
+            const card = document.querySelector('ytd-rich-item-renderer');
+            const video = new SubscriptionVideo(card);
+
+            expect(video.isShort).toBe(true);
+            expect(video.contentDiv).toBe(card);
+            expect(video.getFadeTarget().tagName).toBe('YTM-SHORTS-LOCKUP-VIEW-MODEL-V2');
+
+            video.addButton();
+            expect(video.hasButton()).toBe(true);
+        });
+
         test('compact: the button goes under the ⋮, and hasButton then sees it', () => {
             load({ "settings.mark.watched.button.compact": true });
             const video = new SubscriptionVideo(lockupCard());
