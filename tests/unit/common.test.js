@@ -42,34 +42,96 @@ describe('common.js', () => {
         });
     });
 
-    // Note: saveVideoOperation, watchVideo, unwatchVideo, loadWatchedVideos,
-    // syncWatchedVideos, and getCurrentPage tests require more complex setup
-    // due to vm.runInContext context isolation. The functions work correctly
-    // in the browser environment but are harder to test in isolation.
-    // These are skipped to keep the test suite running.
+    // loadWatchedVideos, syncWatchedVideos and more saveVideoOperation cases: see sync.test.js
 
-    describe.skip('saveVideoOperation', () => {
-        // Would need to refactor to work with vm context isolation
+    describe('saveVideoOperation', () => {
+        test('keeps the first timestamp of an operation it already has', async () => {
+            await commonContext.saveVideoOperation('wTESTVIDEO01', 1000);
+            await commonContext.saveVideoOperation('wTESTVIDEO01', 2000);
+
+            expect(browser._getLocalStore()['wTESTVIDEO01']).toBe(1000);
+        });
     });
 
-    describe.skip('watchVideo', () => {
-        // Would need to refactor to work with vm context isolation
+    describe('watchVideo', () => {
+        test('stores the video as watched', async () => {
+            await commonContext.watchVideo('TESTVIDEO01', 1000);
+
+            expect(browser._getLocalStore()).toEqual({ 'wTESTVIDEO01': 1000 });
+        });
     });
 
-    describe.skip('unwatchVideo', () => {
-        // Would need to refactor to work with vm context isolation
+    describe('unwatchVideo', () => {
+        test('replaces a watched video with an unwatched one', async () => {
+            await commonContext.watchVideo('TESTVIDEO01', 1000);
+            commonContext.unwatchVideo('TESTVIDEO01', 2000);
+
+            expect(browser._getLocalStore()).toEqual({ 'nTESTVIDEO01': 2000 });
+        });
+
+        test('watching again afterwards replaces the unwatched one', async () => {
+            commonContext.unwatchVideo('TESTVIDEO01', 1000);
+            await commonContext.watchVideo('TESTVIDEO01', 2000);
+
+            expect(browser._getLocalStore()).toEqual({ 'wTESTVIDEO01': 2000 });
+        });
     });
 
-    describe.skip('loadWatchedVideos', () => {
-        // Would need to refactor to work with vm context isolation
+    describe('getCurrentPage', () => {
+        afterEach(() => window.history.replaceState(null, '', '/'));
+
+        test('returns the path without a trailing slash', () => {
+            window.history.replaceState(null, '', '/feed/subscriptions/');
+            expect(commonContext.getCurrentPage()).toBe('/feed/subscriptions');
+            expect(commonContext.isSubscriptionsPage()).toBe(true);
+        });
+
+        test('ignores the query string', () => {
+            window.history.replaceState(null, '', '/watch?v=abc12345678');
+            expect(commonContext.getCurrentPage()).toBe('/watch');
+            expect(commonContext.isSubscriptionsPage()).toBe(false);
+        });
+
+        test('is empty on the home page', () => {
+            window.history.replaceState(null, '', '/');
+            expect(commonContext.getCurrentPage()).toBe('');
+        });
     });
 
-    describe.skip('syncWatchedVideos', () => {
-        // Would need to refactor to work with vm context isolation
-    });
+    describe('getSyncDiagnostics', () => {
+        test('counts videos in sync and on this device, and what is not synced', async () => {
+            browser._setSyncStore({
+                vw_meta: { version: 2 },
+                vw_0: ['waaaaaaaaaaa:1', 'nbbbbbbbbbbb:2'],
+                vw_1: ['wccccccccccc:3'],
+                settings: {},
+            });
+            browser._setLocalStore({
+                waaaaaaaaaaa: 1, nbbbbbbbbbbb: 2, wccccccccccc: 3, wddddddddddd: 4, weeeeeeeeeee: 5,
+                settings_cache: {},
+            });
 
-    describe.skip('getCurrentPage', () => {
-        // window.location cannot be easily mocked in JSDOM
+            const result = await commonContext.getSyncDiagnostics();
+
+            expect(result.syncVideoCount).toBe(3);
+            expect(result.localVideoCount).toBe(5);
+            expect(result.watchedCount).toBe(4);
+            expect(result.notSynced).toBe(2);
+            expect(result.quotaFull).toBe(false);
+            expect(result.warning).toContain('2 videos on this device are not in sync storage yet');
+            expect(result.syncBytes).toBeGreaterThan(0);
+        });
+
+        test('reports everything in sync and a full quota', async () => {
+            browser._setSyncStore({ vw_0: ['waaaaaaaaaaa:1'], pad: 'x'.repeat(100000) });
+            browser._setLocalStore({ waaaaaaaaaaa: 1 });
+
+            const result = await commonContext.getSyncDiagnostics();
+
+            expect(result.notSynced).toBe(0);
+            expect(result.quotaFull).toBe(true);
+            expect(result.warning).toBeNull();
+        });
     });
 
     describe('getSyncCountWarning', () => {
@@ -98,7 +160,7 @@ describe('common.js', () => {
             // Device whose sync storage copy is still stale (#271)
             const warning = commonContext.getSyncCountWarning(1200, 200, 4500);
 
-            expect(warning).toContain("1000 videos on this device are not in sync storage yet");
+            expect(warning).toContain("1,000 videos on this device are not in sync storage yet");
             expect(warning).toContain("Sync Now");
             expect(warning).not.toContain("quota");
         });

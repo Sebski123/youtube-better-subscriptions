@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What's New - Better Subscriptions for YouTube</title>
+    <title data-i18n="changelog_pageTitle">What's New - Better Subscriptions for YouTube</title>
 
     <link rel="stylesheet" type="text/css" href="../common.css"/>
     <link rel="stylesheet" type="text/css" href="common-pages.css"/>
@@ -13,10 +13,10 @@
     <div class="page-container">
         <!-- Header -->
         <header class="page-header">
-            <img src="../icons/ic_video_library_black_48dp_1x.png" alt="Extension icon" class="page-header__logo">
+            <img src="../icons/icon.svg" alt="Extension icon" data-i18n-alt="common_logoAlt" class="page-header__logo">
             <div class="page-header__content">
-                <h1 class="page-header__title">Thanks for using Better Subscriptions!</h1>
-                <p class="page-header__subtitle">See what's changed and new in the extension</p>
+                <h1 class="page-header__title" data-i18n="changelog_heading">Thanks for using Better Subscriptions!</h1>
+                <p class="page-header__subtitle" data-i18n="changelog_subtitle">See what's changed and new in the extension</p>
             </div>
         </header>
 
@@ -26,12 +26,16 @@
                 <svg class="card__icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
                 </svg>
-                <h2 class="card__title">What's New in v0.27.1</h2>
-                <span class="badge badge--latest">LATEST</span>
+                <h2 class="card__title" data-i18n="changelog_whatsNew">What's New in v<span>0.30.1</span></h2>
+                <span class="badge badge--latest" data-i18n="changelog_latestBadge">LATEST</span>
             </div>
             <div class="card__content">
-                <ul class="feature-list">
-                    <li class="feature-list__item">Fixed duration overlay detection for premiere videos</li>
+                <ul class="feature-list" lang="en">
+                    <li class="feature-list__item">Fixed in 0.30.1: watching a video opened in a new tab could empty your synced watch history. Your history on each device was kept. If another device is missing watched videos, open Settings on a device that has them all and press "Force Sync"</li>
+                    <li class="feature-list__item">Hide videos by length: hide videos shorter or longer than a number of minutes (Settings, Advanced filters)</li>
+                    <li class="feature-list__item">Hide videos by title: hide videos whose title contains a word or matches a pattern (Settings, Advanced filters)</li>
+                    <li class="feature-list__item">YouTube no longer freezes on "Mark all as watched" or while your watch history syncs</li>
+                    <li class="feature-list__item">A new extension icon that stays visible on dark toolbars</li>
                 </ul>
             </div>
         </section>
@@ -42,12 +46,12 @@
                 <svg class="card__icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
                 </svg>
-                <h2 class="card__title">Want to Help?</h2>
+                <h2 class="card__title" data-i18n="changelog_helpTitle">Want to Help?</h2>
             </div>
             <div class="card__content">
-                <p>This extension is developed completely as a hobby project in my free time. If you want to help me, even reaching out with a kind word is enough.</p>
-                <p>I would appreciate it if you can help spread the word and get the extension out into more people's hands.</p>
-                <p>For those that would like a more hands-on approach, you can contribute to the source code on <a href="https://github.com/OsaSoft/youtube-better-subscriptions/" target="_blank" rel="noopener">GitHub</a>. If you can't code, there are some non-coding things I'd very much appreciate help with (like prettier UI, screenshots, etc). Check out the <a href="https://github.com/OsaSoft/youtube-better-subscriptions/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22help+wanted%22" target="_blank" rel="noopener">issues with the "Help Wanted" tag</a>.</p>
+                <p data-i18n="changelog_helpHobby">This extension is developed completely as a hobby project in my free time. If you want to help me, even reaching out with a kind word is enough.</p>
+                <p data-i18n="changelog_helpSpread">I would appreciate it if you can help spread the word and get the extension out into more people's hands.</p>
+                <p data-i18n="changelog_helpContribute">For those that would like a more hands-on approach, you can contribute to the source code on <a href="https://github.com/OsaSoft/youtube-better-subscriptions/" target="_blank" rel="noopener">GitHub</a>. If you can't code, there are some non-coding things I'd very much appreciate help with (like prettier UI, screenshots, etc). Check out the <a href="https://github.com/OsaSoft/youtube-better-subscriptions/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22help+wanted%22" target="_blank" rel="noopener" data-i18n="changelog_helpWantedLink">issues with the "Help Wanted" tag</a>.</p>
             </div>
         </section>
 
@@ -57,9 +61,63 @@
                 <svg class="card__icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
                 </svg>
-                <h2 class="card__title">Complete Changelog</h2>
+                <h2 class="card__title" data-i18n="changelog_fullTitle">Complete Changelog</h2>
             </div>
-            <div class="card__content changelog-content">
+            <div class="card__content changelog-content" lang="en">
+                <article class="version-entry">
+                    <h3 class="version-entry__title">0.30.1 <span class="version-entry__date">December 1, 2026</span></h3>
+                    <ul class="version-entry__changes">
+                        <li>Fix: watching a video on a watch or Shorts page opened directly (in a new tab or from a link) replaced the synced watch history with only the videos watched in that tab</li>
+                    </ul>
+                </article>
+
+                <article class="version-entry">
+                    <h3 class="version-entry__title">0.30.0 <span class="version-entry__date">December 1, 2026</span></h3>
+                    <ul class="version-entry__changes">
+                        <li>Hide videos shorter or longer than a number of minutes (Advanced filters in Settings)</li>
+                        <li>Hide videos whose title matches a pattern: plain text or a regular expression, one per line (Advanced filters in Settings)</li>
+                        <li>Watch history sync no longer blocks the page: "Mark all as watched" syncs once instead of once per video, sync batching is much cheaper, and changing settings or the tab's own sync no longer reloads the whole watch history</li>
+                        <li>New extension icon in all sizes (16 to 128 px), visible on light and dark toolbars</li>
+                    </ul>
+                </article>
+
+                <article class="version-entry">
+                    <h3 class="version-entry__title">0.29.0 <span class="version-entry__date">November 23, 2026</span></h3>
+                    <ul class="version-entry__changes">
+                        <li>Channel exceptions for Hide Premieres, Hide currently live streams and Hide members-only content: in Settings, or with the "Show … here" switch on a channel's Videos and Live pages</li>
+                        <li>Hide watched and mark-watched buttons on playlist pages ("Enable on playlist pages" in Settings)</li>
+                        <li>The mark-watched button no longer covers the date on collab and narrow cards; channel names are shortened first and view counts are never cut</li>
+                        <li>In the compact layout, a watched video shows a crossed-out eye instead of the WATCHED label</li>
+                        <li>The "Hide watched" switch looks like YouTube's own switches, with the eye kept on it</li>
+                        <li>Fixed: "Mark all as watched" could also mark videos from a page you had visited before</li>
+                        <li>Watch history sync leaves room for your other synced settings, so syncing can't fail when sync storage is nearly full</li>
+                    </ul>
+                </article>
+
+                <article class="version-entry">
+                    <h3 class="version-entry__title">0.28.1 <span class="version-entry__date">November 21, 2026</span></h3>
+                    <ul class="version-entry__changes">
+                        <li>Smaller download: development files are no longer included in the extension</li>
+                        <li>Firefox: the extension now declares that it collects no data</li>
+                    </ul>
+                </article>
+
+                <article class="version-entry">
+                    <h3 class="version-entry__title">0.28.0 <span class="version-entry__date">November 21, 2026</span></h3>
+                    <ul class="version-entry__changes">
+                        <li>"Stop loading older videos" button on the subscriptions feed, with a setting for its style (or to turn it off)</li>
+                        <li>Dark theme for the settings and changelog pages, plus more readable links, badges and buttons</li>
+                        <li>Fixed "Hide members-only content" doing nothing in YouTube's 2026 layout</li>
+                        <li>Fixed "Hide Premieres" also hiding live streams, Shorts and members-only videos</li>
+                        <li>Fixed mark-watched buttons missing when "Hide watched" is off</li>
+                        <li>Mark-watched buttons now appear as soon as videos load, line up across a row, and no longer push rows down</li>
+                        <li>Watched videos no longer flash on screen for a few seconds after a reload</li>
+                        <li>A video marked watched by click now fades right away, the same as after a reload</li>
+                        <li>The extension's header controls disappear as soon as you leave the feed</li>
+                        <li>Sync Diagnostics no longer blames the storage quota when a device just hasn't synced yet, and stale sync data no longer overwrites newer local changes</li>
+                    </ul>
+                </article>
+
                 <article class="version-entry">
                     <h3 class="version-entry__title">0.27.1 <span class="version-entry__date">April 22, 2026</span></h3>
                     <ul class="version-entry__changes">
@@ -455,7 +513,7 @@
 
         <!-- Footer -->
         <footer class="page-footer">
-            <p class="page-footer__text">
+            <p class="page-footer__text" data-i18n="changelog_footer">
                 Feel free to reach out on Twitter
                 <a href="https://twitter.com/Osa_Soft" class="page-footer__link" target="_blank" rel="noopener">@Osa_Soft</a>
                 or report issues on
@@ -463,5 +521,8 @@
             </p>
         </footer>
     </div>
+    <!-- last, and not deferred: the page is in the browser's language before it is first shown -->
+    <script src="../util.js"></script>
+    <script src="i18n.js"></script>
 </body>
 </html>
